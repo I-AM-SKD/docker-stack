@@ -6,7 +6,7 @@ This manual provides the step-by-step instructions to build, configure, deploy, 
 
 ## Architecture Blueprint
 
-![Production Architecture Diagram](docs/images/architecture-diagram.png)
+![Production Architecture Diagram](images/architecture-diagram.png)
 
 ---
 
@@ -180,7 +180,7 @@ Dockerfile
 Create `api/Dockerfile` with multi-layer caching, non-root execution (`USER node`), and built-in container healthchecks:
 ```dockerfile
 # syntax=docker/dockerfile:1
-FROM node:22-alpine
+FROM node:26-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 
