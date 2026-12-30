@@ -27,7 +27,7 @@ flowchart TD
         end
 
         subgraph DualHomed["Bridged Tier"]
-            API["api (Node.js 22-Alpine / Express)<br/>• 0.0.0.0:3000 (NO host port exposed!)<br/>• Non-root: USER node (UID 1000)<br/>• Dual-homed: frontend_net + backend_net<br/>• Limits: 0.50 CPU, 256MB RAM"]
+            API["api (Node.js 26-Alpine / Express)<br/>• 0.0.0.0:3000 (NO host port exposed!)<br/>• Non-root: USER node (UID 1000)<br/>• Dual-homed: frontend_net + backend_net<br/>• Limits: 0.50 CPU, 256MB RAM"]
         end
 
         subgraph BN["Docker Network: backend_net (internal: true)"]
@@ -142,8 +142,8 @@ flowchart TD
 
 1. **Clone the repository:**
    ```bash
-   git clone <your-repo-url> ~/devops-capstone
-   cd ~/devops-capstone
+   git clone https://github.com/I-AM-SKD/docker-stack.git
+   cd docker-stack
    ```
 2. **Configure environment:**
    ```bash
@@ -165,4 +165,4 @@ flowchart TD
    ./scripts/backup-db.sh
    ```
 
-For the complete implementation guide and AWS provisioning steps, refer to [docs/guide.md](file:///home/sandeep/Workspace/practice/docker-stack/docs/guide.md).
+For the complete implementation guide and AWS provisioning steps, refer to [docs/guide.md](docs/guide.md).

@@ -180,7 +180,7 @@ Dockerfile
 Create `api/Dockerfile` with multi-layer caching, non-root execution (`USER node`), and built-in container healthchecks:
 ```dockerfile
 # syntax=docker/dockerfile:1
-FROM node:22-alpine
+FROM node:26-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 
@@ -332,7 +332,7 @@ networks:
 2. **Bucket name**: `sandeep-docker-stack-backups-2026` (in `ap-south-1` Mumbai).
 3. Ensure **Block all public access** remains **Enabled**.
 
-![AWS S3 Bucket](images/aws-s3-bucket.png)
+![AWS S3 Bucket](docs/images/aws-s3-bucket.png)
 
 ### Step 4.2: Create IAM Role for EC2
 1. Open **IAM → Roles → Create role**.
@@ -340,7 +340,7 @@ networks:
 3. Attach the permission policy (`AmazonS3FullAccess` or scoped to your bucket).
 4. Name the role: `EC2-S3-Backup-Role`.
 
-![AWS IAM Role](images/aws-iam-role.png)
+![AWS IAM Role](docs/images/aws-iam-role.png)
 
 ### Step 4.3: Launch Ubuntu EC2 Instance
 1. **AMI**: Ubuntu Server 24.04 LTS (`t3.micro`).
@@ -350,7 +350,7 @@ networks:
    - **Do NOT open ports 3000 or 5432**.
 3. **IAM Instance Profile**: Attach `EC2-S3-Backup-Role`.
 
-![AWS EC2 Instance](images/aws-ec2-instance.jpg)
+![AWS EC2 Instance](docs/images/aws-ec2-instance.jpg)
 
 ---
 
@@ -390,7 +390,7 @@ chmod +x scripts/backup-db.sh
 ### Step 5.2: Verification of Upload in S3
 Running `./scripts/backup-db.sh` executes the backup and places the archive directly in the S3 bucket:
 
-![AWS S3 Backup Archive](images/aws-s3-backup-file.png)
+![AWS S3 Backup Archive](docs/images/aws-s3-backup-file.png)
 
 ### Step 5.3: Disaster Recovery Drill (Full Wipe and Restore)
 Follow these exact commands to verify resilience:
