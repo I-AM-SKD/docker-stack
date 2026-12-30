@@ -4,6 +4,36 @@ A production-grade, network-segmented 3-tier microservice architecture deployed 
 
 ---
 
+## How It Works
+
+A small to-do list API: you can add tasks and list them. The focus is on running it safely on one server and backing up its data.
+
+```mermaid
+flowchart LR
+    visitor["Visitor"]
+    s3[("AWS S3")]
+
+    subgraph ec2["AWS EC2 server"]
+        nginx["nginx<br/>port 80"]
+        api["API<br/>Node.js"]
+        db[("PostgreSQL")]
+        backup["Backup script<br/>every hour"]
+    end
+
+    visitor -->|HTTP| nginx
+    nginx -->|frontend network| api
+    api -->|backend network| db
+    db --> backup
+    backup -->|compressed copy| s3
+```
+
+1. **nginx** is the front door. Port 80 is the only port the app opens.
+2. **The API** gets requests from nginx and saves or reads tasks in the database.
+3. **PostgreSQL** is on a private network that only the API shares. nginx can't reach it, and it has no internet access.
+4. **The backup script** runs every hour and sends a compressed copy of the database to S3. The server gets access through an IAM role, so no AWS keys are stored on it.
+
+---
+
 ## Architecture Overview
 
 ![System Architecture Diagram](docs/images/architecture-diagram.png)
