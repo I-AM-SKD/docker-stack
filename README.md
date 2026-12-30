@@ -9,7 +9,7 @@ A production-grade, network-segmented 3-tier microservice architecture deployed 
 A small to-do list API: you can add tasks and list them. The focus is on running it safely on one server and backing up its data.
 
 ```mermaid
-flowchart LR
+flowchart TD
     visitor["Visitor"]
     s3[("AWS S3")]
 
